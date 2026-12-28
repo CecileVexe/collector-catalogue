@@ -1,0 +1,30 @@
+name: Déploiement
+
+on:
+  workflow_dispatch:
+    inputs:
+      environment:
+        description: Environnement cible
+        type: choice
+        options: [staging, production]
+        default: staging
+      seed:
+        description: Insérer les données de démonstration (premier déploiement seulement)
+        type: boolean
+        default: false
+
+permissions:
+  contents: read
+
+jobs:
+  deploy:
+    name: catalogue-service
+    uses: CecileVexe/collector-infra/.github/workflows/deploy-project.yml@main
+    with:
+      project: catalogue-service
+      environment: ${{ inputs.environment }}
+      seed: ${{ inputs.seed }}
+    secrets:
+      AWS_ACCESS_KEY_ID: ${{ secrets.AWS_ACCESS_KEY_ID }}
+      AWS_SECRET_ACCESS_KEY: ${{ secrets.AWS_SECRET_ACCESS_KEY }}
+      AWS_SESSION_TOKEN: ${{ secrets.AWS_SESSION_TOKEN }}
